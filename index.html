@@ -15,7 +15,7 @@
 </head>
 <body>
 <div id="ui">
-  <label class="btn">📷 Choose a photo<input id="file" type="file" accept="image/*" hidden></label>
+  <button id="open">Open My Love Letter ❤️</button>
   <button id="save">Save PNG</button>
 </div>
 <div id="hint">Choose a photo (a face, close up, on a plain background works best)</div>
@@ -75,9 +75,13 @@ function draw(t) {
   requestAnimationFrame(draw);
 }
 
-document.getElementById('file').onchange = (e) => {
-  const f = e.target.files[0]; if (!f) return;
-  const img = new Image(); img.onload = () => layout(img); img.src = URL.createObjectURL(f);
+document.getElementById('open').onclick = () => {
+  const img = new Image();
+  img.onload = () => {
+    layout(img);
+    document.getElementById('open').style.display = 'none';
+  };
+  img.src = 'her-photo.jpg.jpeg';
 };
 cv.addEventListener('mousemove', (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
 cv.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
