@@ -81,7 +81,7 @@ function draw(time){
   ctx.font=`600 ${FONT_PX}px Georgia,serif`;ctx.textBaseline='middle';
   for(const wd of words){
     const dx=wd.x+wd.width/2-pointer.x,dy=wd.y-pointer.y,d=Math.sqrt(dx*dx+dy*dy);
-    const near=pointer.active?Math.max(0,1-d/BRUSH):0;
+    const near=pointer.active?Math.pow(Math.max(0,1-d/BRUSH),0.65):0;
     const ink=34+Math.round(65*(1-wd.lum));
     const baseR=92+Math.round(35*(1-wd.lum)),baseG=38+Math.round(20*(1-wd.lum)),baseB=60+Math.round(25*(1-wd.lum));
     const r=Math.round(baseR+(wd.r-baseR)*near),g=Math.round(baseG+(wd.g-baseG)*near),b=Math.round(baseB+(wd.b-baseB)*near);
