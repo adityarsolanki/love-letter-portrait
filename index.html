@@ -29,7 +29,7 @@ const status=document.getElementById('status');
 let words=[],W=0,H=0,ready=false,pointer={x:-9999,y:-9999,active:false};
 function buildPortrait(img){
   // Face-and-shoulders crop from the supplied full-length photograph.
-  const crop={x:0.31,y:0.075,w:0.61,h:0.55};
+  const crop={x:0.34,y:0.09,w:0.55,h:0.52};
   const cx=Math.round(img.width*crop.x),cy=Math.round(img.height*crop.y);
   const cw=Math.round(img.width*crop.w),ch=Math.round(img.height*crop.h);
   const maxWidth=Math.min(720,Math.max(320,window.innerWidth));
