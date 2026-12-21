@@ -75,7 +75,7 @@ function makeWordPortrait(img){
     }
   }
   // Reveal mask starts fully black: no part of the photograph is visible.
-  revealCtx.fillStyle='#000';revealCtx.fillRect(0,0,W,H);
+  revealCtx.clearRect(0,0,W,H);
   ready=true;
   document.getElementById('intro').style.display='none';
   document.getElementById('toolbar').style.display='flex';
